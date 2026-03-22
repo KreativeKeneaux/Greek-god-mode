@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<!-- saved from url=(0084)file:///C:/Users/kenea/Downloads/Greek_mega_luxury_male_female_prompt_generator.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greek Luxe Prompt Generator</title>
+<style>
+  :root{
+    --bg:#0b0b12;
+    --panel:#151520;
+    --panel2:#1f1f30;
+    --line:#2f2f45;
+    --text:#f8f4ff;
+    --muted:#b7b0cc;
+    --pink:#ff4fb3;
+    --gold:#ffd65c;
+    --cyan:#7ee8ff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#0a0a10,#13131d);color:var(--text)}
+  .wrap{max-width:1680px;margin:0 auto;padding:20px}
+  .hero,.card{background:rgba(21,21,32,.96);border:1px solid var(--line);border-radius:20px}
+  .hero{padding:22px;margin-bottom:18px;background:linear-gradient(135deg,rgba(255,79,179,.12),rgba(126,232,255,.06),rgba(255,214,92,.06))}
+  h1,h2,h3{margin:0 0 10px}
+  p{margin:0;color:var(--muted);line-height:1.5}
+  .layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  @media (max-width:1200px){.layout{grid-template-columns:1fr}}
+  .controls,.output{padding:18px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:980px){.grid3{grid-template-columns:1fr}}
+  @media (max-width:760px){.grid,.grid3{grid-template-columns:1fr}}
+  .section{border:1px solid var(--line);padding:14px;border-radius:14px;background:rgba(255,255,255,.02);margin-bottom:12px}
+  label{display:block;font-weight:700;color:#ffd7ee;margin-bottom:4px;font-size:.92rem}
+  select,textarea,button,input{font:inherit}
+  select,textarea,input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+  textarea{min-height:170px;resize:vertical;line-height:1.5}
+  .tall{min-height:280px}
+  .actions,.mini{display:flex;flex-wrap:wrap;gap:10px}
+  button{border:none;border-radius:999px;padding:12px 16px;font-weight:700;cursor:pointer}
+  .primary{background:linear-gradient(90deg,var(--pink),#ff88d0);color:#fff}
+  .secondary{background:linear-gradient(90deg,var(--gold),#ffe89f);color:#2a2100}
+  .third{background:linear-gradient(90deg,var(--cyan),#b9f6ff);color:#03212a}
+  .ghost{background:#29293d;color:var(--text);border:1px solid var(--line)}
+  .hidden{display:none}
+  .small{font-size:.82rem;color:var(--muted);line-height:1.45}
+  .pill{display:inline-block;padding:7px 10px;border-radius:999px;background:rgba(255,214,92,.12);border:1px solid rgba(255,214,92,.18);color:#ffe79f;font-size:.82rem}
+  .sliderWrap{margin-bottom:10px}
+  .sliderRow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+  .sliderVal{font-size:.82rem;color:#ffd7ee}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Greek Luxe Prompt Generator</h1>
+    <p>Create male, female, or duo Greek-inspired luxury prompts with organization-specific clothing, shoes, accessories, backgrounds, ethnicity, and art style control. This version also includes a separate T-shirt design image generator that creates artwork only — not a shirt mockup.</p>
+  </div>
+
+  <div class="layout">
+    <div class="card controls">
+      <div class="grid3" style="margin-bottom:14px;">
+        <div class="section">
+          <label for="mode">Mode</label>
+          <select id="mode" onchange="toggleMode()">
+            <option>Both</option>
+            <option>Female</option>
+            <option>Male</option>
+          </select>
+          <label for="style">Art Style</label>
+          <select id="style">
+            <option>None</option>
+            <option>Bratz glam style</option>
+            <option>Bratz masculine style</option>
+            <option>Cinematic realism</option>
+            <option>Editorial luxury realism</option>
+            <option>High fashion editorial</option>
+            <option>Hyperrealistic</option>
+            <option>Hybrid realism + bratz</option>
+            <option>Luxury brand campaign</option>
+            <option>Photorealistic glam</option>
+            <option>Premium lifestyle realism</option>
+            <option>Street luxe realism</option>
+            <option>Stylized realism</option>
+            <option>T-shirt graphic illustration</option>
+            <option>Ultra glam render</option>
+          </select>
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option>None</option>
+            <option>Founders day pride</option>
+            <option>Greek gala</option>
+            <option>Greek homecoming</option>
+            <option>Legacy pride</option>
+            <option>Modern campus luxury</option>
+            <option>Probate night energy</option>
+            <option>Sisterhood spotlight</option>
+            <option>Step show campaign</option>
+            <option>Street Greek fashion</option>
+          </select>
+        </div>
+
+        <div class="section">
+          <h3>Power Sliders</h3>
+          <div class="sliderWrap">
+            <div class="sliderRow"><label for="styleBlend">Realism ↔ Stylized Blend</label><span id="styleBlendVal" class="sliderVal">50%</span></div>
+            <input id="styleBlend" type="range" min="0" max="100" value="50" oninput="updateSliderLabels()">
+          </div>
+          <div class="sliderWrap">
+            <div class="sliderRow"><label for="drama">Drama</label><span id="dramaVal" class="sliderVal">55%</span></div>
+            <input id="drama" type="range" min="0" max="100" value="55" oninput="updateSliderLabels()">
+          </div>
+          <div class="sliderWrap">
+            <div class="sliderRow"><label for="glow">Glow</label><span id="glowVal" class="sliderVal">60%</span></div>
+            <input id="glow" type="range" min="0" max="100" value="60" oninput="updateSliderLabels()">
+          </div>
+        </div>
+
+        <div class="section">
+          <label for="camera">Camera Angle</label>
+          <select id="camera">
+            <option>None</option>
+            <option>Close frontal angle</option>
+            <option>Eye-level angle</option>
+            <option>Hero angle</option>
+            <option>Low angle</option>
+            <option>Mirror angle</option>
+            <option>Wide cinematic angle</option>
+          </select>
+          <label for="light">Lighting</label>
+          <select id="light">
+            <option>None</option>
+            <option>Balanced lighting</option>
+            <option>Dramatic shadow lighting</option>
+            <option>Golden hour glow</option>
+            <option>Natural daylight</option>
+            <option>Neon lighting</option>
+            <option>Rim lighting</option>
+            <option>Studio lighting</option>
+          </select>
+          <label for="pose">Pose</label>
+          <select id="pose">
+            <option>None</option>
+            <option>Confident stance</option>
+            <option>Couple editorial pose</option>
+            <option>Couple standing back to back</option>
+            <option>Couple walking together</option>
+            <option>Power stance</option>
+            <option>Probate stroll</option>
+            <option>Sisterhood glam pose</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="femaleSection" class="section">
+        <h3>Female Greek Member</h3>
+        <div class="grid">
+          <div>
+            <label>Ethnicity</label>
+            <select id="f_ethnicity">
+              <option>None</option><option>Afro-Caribbean</option><option>African American</option><option>Afro-Latina</option><option>Bahamian</option><option>Caribbean</option><option>Dominican</option><option>Haitian</option><option>Jamaican</option><option>Nigerian</option>
+            </select>
+          </div>
+          <div>
+            <label>Sorority</label>
+            <select id="f_org">
+              <option>None</option><option>Alpha Kappa Alpha</option><option>Delta Sigma Theta</option><option>Iota Phi Theta</option><option>Omega Psi Phi</option><option>Phi Beta Sigma</option><option>Sigma Gamma Rho</option><option>Zeta Phi Beta</option>
+            </select>
+          </div>
+          <div>
+            <label>Body</label>
+            <select id="f_body">
+              <option>None</option><option>Athletic</option><option>Curvy</option><option>Hourglass</option><option>Model build</option><option>Slim</option><option>Voluptuous</option>
+            </select>
+          </div>
+          <div>
+            <label>Hair</label>
+            <select id="f_hair">
+              <option>None</option><option>Box braids</option><option>Long curls</option><option>Luxury weave</option><option>Sleek straight</option><option>Soft waves</option><option>Voluminous blowout</option>
+            </select>
+          </div>
+          <div>
+            <label>Greek Clothing</label>
+            <select id="f_clothing">
+              <option>None</option><option>Color-blocked Greek set</option><option>Founders day glam dress</option><option>Greek letter bodycon</option><option>Greek letter tracksuit</option><option>Luxury line jacket</option><option>Satin crossing jacket</option><option>Sorority bomber jacket</option><option>Sorority cardigan set</option><option>Step show fashion set</option>
+            </select>
+          </div>
+          <div>
+            <label>Shoes</label>
+            <select id="f_shoes">
+              <option>None</option><option>Block heels</option><option>Designer sneakers</option><option>Platform heels</option><option>Square-toe heels</option><option>Strappy heels</option><option>White sneakers</option>
+            </select>
+          </div>
+          <div>
+            <label>Accessories</label>
+            <select id="f_accessories">
+              <option>None</option><option>Crossbody bag in org colors</option><option>Greek letter earrings</option><option>Greek scarf</option><option>Line jacket patches</option><option>Pearls and org pin</option><option>Shield-inspired jewelry</option><option>Sorority charm bracelet</option>
+            </select>
+          </div>
+          <div>
+            <label>Background</label>
+            <select id="f_bg">
+              <option>None</option><option>Campus yard</option><option>Founders day backdrop</option><option>Greek gala ballroom</option><option>Luxury lounge in org colors</option><option>Probate stage lights</option><option>Street mural in org colors</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="maleSection" class="section">
+        <h3>Male Greek Member</h3>
+        <div class="grid">
+          <div>
+            <label>Ethnicity</label>
+            <select id="m_ethnicity">
+              <option>None</option><option>Afro-Caribbean</option><option>African American</option><option>Afro-Latino</option><option>Caribbean</option><option>Haitian</option><option>Jamaican</option><option>Nigerian</option><option>Pan-African</option><option>Trinidadian</option>
+            </select>
+          </div>
+          <div>
+            <label>Fraternity</label>
+            <select id="m_org">
+              <option>None</option><option>Alpha Phi Alpha</option><option>Iota Phi Theta</option><option>Kappa Alpha Psi</option><option>Omega Psi Phi</option><option>Phi Beta Sigma</option>
+            </select>
+          </div>
+          <div>
+            <label>Body</label>
+            <select id="m_body">
+              <option>None</option><option>Athletic build</option><option>Boxer physique</option><option>Broad shoulders</option><option>Muscular build</option><option>Runner build</option><option>Wide frame</option>
+            </select>
+          </div>
+          <div>
+            <label>Hair</label>
+            <select id="m_hair">
+              <option>None</option><option>Box braids</option><option>Buzz cut</option><option>Dreadlocks</option><option>Fade</option><option>Skin fade</option><option>Waves</option>
+            </select>
+          </div>
+          <div>
+            <label>Greek Clothing</label>
+            <select id="m_clothing">
+              <option>None</option><option>Color-blocked Greek varsity jacket</option><option>Founders day blazer</option><option>Fraternity letter hoodie</option><option>Fraternity line jacket</option><option>Greek letter tracksuit</option><option>Luxury crossing jacket</option><option>Probate performance outfit</option><option>Street Greek bomber</option><option>Tailored org-color set</option>
+            </select>
+          </div>
+          <div>
+            <label>Shoes</label>
+            <select id="m_shoes">
+              <option>None</option><option>Black dress shoes</option><option>Boots</option><option>Designer sneakers</option><option>Luxury loafers</option><option>Street sneakers</option><option>White sneakers</option>
+            </select>
+          </div>
+          <div>
+            <label>Accessories</label>
+            <select id="m_accessories">
+              <option>None</option><option>Cane-inspired accessory detail</option><option>Fraternity lapel pin</option><option>Greek crest chain</option><option>Lettered watch band</option><option>Org-color tie or scarf</option><option>Shield ring</option><option>Signature fraternity chain</option>
+            </select>
+          </div>
+          <div>
+            <label>Background</label>
+            <select id="m_bg">
+              <option>None</option><option>Campus yard</option><option>Founders day backdrop</option><option>Greek gala ballroom</option><option>Luxury lounge in org colors</option><option>Probate stage lights</option><option>Street mural in org colors</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>T-Shirt Design Image Generator</h3>
+        <div class="small" style="margin-bottom:10px">This creates artwork only for a shirt design image. It should not generate a shirt mockup, model wearing a shirt, or printed garment scene.</div>
+        <div class="grid">
+          <div>
+            <label>Design Focus</label>
+            <select id="tee_focus">
+              <option>None</option><option>Chapter pride design</option><option>Founders day graphic</option><option>Greek crest remix</option><option>Greek letters centerpiece</option><option>Line name concept</option><option>Probate energy graphic</option><option>Shield-inspired art</option><option>Sorority/fraternity collage</option>
+            </select>
+          </div>
+          <div>
+            <label>Organization for Design</label>
+            <select id="tee_org">
+              <option>None</option><option>Alpha Kappa Alpha</option><option>Alpha Phi Alpha</option><option>Delta Sigma Theta</option><option>Iota Phi Theta</option><option>Kappa Alpha Psi</option><option>Omega Psi Phi</option><option>Phi Beta Sigma</option><option>Sigma Gamma Rho</option><option>Zeta Phi Beta</option>
+            </select>
+          </div>
+          <div>
+            <label>Design Style</label>
+            <select id="tee_style">
+              <option>None</option><option>Bold vector graphic</option><option>Luxury crest art</option><option>Modern streetwear graphic</option><option>Retro campus poster</option><option>Clean line art</option><option>High contrast emblem art</option><option>Typography-heavy design</option>
+            </select>
+          </div>
+          <div>
+            <label>Extra Elements</label>
+            <select id="tee_elements">
+              <option>None</option><option>Crest collage</option><option>Founding year emphasis</option><option>Flames and sparkle accents</option><option>Greek key border</option><option>Laurel wreath detail</option><option>Shield and crown accents</option><option>Stars and line details</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="button" onclick="generatePrompt()">Generate Greek Portrait Prompt</button>
+        <button class="secondary" type="button" onclick="generateTeePrompt()">Generate T-Shirt Design Prompt</button>
+        <button class="ghost" type="button" onclick="randomizeAll()">Randomize</button>
+        <button class="ghost" type="button" onclick="clearAll()">Clear</button>
+      </div>
+    </div>
+
+    <div class="card output">
+      <div class="mini" style="justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span class="pill">Greek Luxe Output</span>
+        <div class="mini">
+          <button class="ghost" type="button" onclick="copyText(&#39;portraitOut&#39;)">Copy Portrait</button>
+          <button class="ghost" type="button" onclick="copyText(&#39;teeOut&#39;)">Copy T-Shirt</button>
+        </div>
+      </div>
+      <h3>Greek Portrait Prompt</h3>
+      <textarea id="portraitOut" class="tall"></textarea>
+      <h3 style="margin-top:14px;">T-Shirt Design Image Prompt</h3>
+      <textarea id="teeOut" class="tall"></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+function val(id){ return document.getElementById(id).value; }
+function updateSliderLabels(){
+  ['styleBlend','drama','glow'].forEach(id=>{
+    document.getElementById(id+'Val').textContent = document.getElementById(id).value + '%';
+  });
+}
+function toggleMode(){
+  const mode = val('mode');
+
+  // Always show both by default for Greek pairing clarity
+  if(mode === 'Both'){
+    document.getElementById('femaleSection').classList.remove('hidden');
+    document.getElementById('maleSection').classList.remove('hidden');
+  }
+
+  if(mode === 'Female'){
+    document.getElementById('femaleSection').classList.remove('hidden');
+    document.getElementById('maleSection').classList.add('hidden');
+  }
+
+  if(mode === 'Male'){
+    document.getElementById('femaleSection').classList.add('hidden');
+    document.getElementById('maleSection').classList.remove('hidden');
+  }
+}
+function clean(arr){ return arr.filter(v => v && v !== 'None'); }
+function joinClean(arr){ return clean(arr).join(', '); }
+function blendText(v){
+  v = Number(v);
+  if(v < 25) return 'leaning mostly realistic';
+  if(v < 50) return 'blending realism with subtle stylized influence';
+  if(v < 75) return 'balancing realism and stylized luxury illustration';
+  return 'pushing a bold graphic-luxury hybrid';
+}
+function dramaText(v){
+  v = Number(v);
+  if(v < 25) return 'kept polished and refined';
+  if(v < 50) return 'with balanced editorial intensity';
+  if(v < 75) return 'with noticeable luxury campaign drama';
+  return 'with bold ceremonial and editorial drama';
+}
+function glowText(v){
+  v = Number(v);
+  if(v < 25) return 'soft matte finish';
+  if(v < 50) return 'refined natural sheen';
+  if(v < 75) return 'luminous polished glow';
+  return 'high-shine premium glow';
+}
+function buildFemale(){
+  const desc = joinClean([val('f_ethnicity'), val('f_org'), val('f_body'), val('f_hair'), val('f_clothing'), val('f_shoes'), val('f_accessories')]);
+  return desc ? `a glamorous female Greek member with ${desc}` : 'a glamorous female Greek member';
+}
+function buildMale(){
+  const desc = joinClean([val('m_ethnicity'), val('m_org'), val('m_body'), val('m_hair'), val('m_clothing'), val('m_shoes'), val('m_accessories')]);
+  return desc ? `a masculine male Greek member with ${desc}` : 'a masculine male Greek member';
+}
+function orgColors(org){
+  const map = {
+    'Alpha Kappa Alpha':'pink and green',
+    'Alpha Phi Alpha':'black and gold',
+    'Delta Sigma Theta':'crimson and cream',
+    'Iota Phi Theta':'brown and gold',
+    'Kappa Alpha Psi':'crimson and cream',
+    'Omega Psi Phi':'purple and gold',
+    'Phi Beta Sigma':'royal blue and white',
+    'Sigma Gamma Rho':'royal blue and gold',
+    'Zeta Phi Beta':'royal blue and white'
+  };
+  return map[org] || '';
+}
+
+function greekPoseEnhancer(pose, m_org, f_org){
+  let extra = '';
+  if(pose === 'Probate stroll') extra = 'with synchronized step precision, confident rhythm, and line unity';
+  if(pose === 'Power stance') extra = 'with grounded authority and dominant presence';
+  if(pose === 'Couple walking together') extra = 'with coordinated stride and unified energy';
+
+  if(m_org === 'Omega Psi Phi') extra += ', subtle cane-inspired posture energy';
+  if(m_org === 'Kappa Alpha Psi') extra += ', refined and polished gentleman stance';
+
+  if(f_org === 'Alpha Kappa Alpha') extra += ', graceful poised elegance';
+  if(f_org === 'Delta Sigma Theta') extra += ', bold confident presence';
+
+  return extra;
+}
+
+function generatePrompt(){
+  const mode = val('mode');
+  let prompt = 'Create an ultra-detailed Greek luxury portrait. ';
+
+  const fOrg = val('f_org');
+  const mOrg = val('m_org');
+
+  if(mode === 'Female'){
+    prompt += `Feature ${buildFemale()}. `;
+    if(fOrg !== 'None') prompt += `Her styling reflects ${fOrg} with ${orgColors(fOrg)} color language. `;
+    if(val('f_bg') !== 'None') prompt += `Set the scene in ${val('f_bg')}. `;
+  }
+
+  if(mode === 'Male'){
+    prompt += `Feature ${buildMale()}. `;
+    if(mOrg !== 'None') prompt += `His styling reflects ${mOrg} with ${orgColors(mOrg)} color language. `;
+    if(val('m_bg') !== 'None') prompt += `Set the scene in ${val('m_bg')}. `;
+  }
+
+  if(mode === 'Both'){
+    prompt += `Create a duo portrait featuring ${buildFemale()} and ${buildMale()}. `;
+
+    if(fOrg !== 'None') prompt += `The female styling reflects ${fOrg} with ${orgColors(fOrg)} tones. `;
+    if(mOrg !== 'None') prompt += `The male styling reflects ${mOrg} with ${orgColors(mOrg)} tones. `;
+
+    const duoBg = val('f_bg') !== 'None' ? val('f_bg') : (val('m_bg') !== 'None' ? val('m_bg') : 'a luxury Greek setting');
+    prompt += `Set the scene in ${duoBg}. `;
+
+    prompt += 'Each person should clearly reflect their own organization while maintaining a cohesive luxury visual harmony. ';
+  }
+
+  if(val('pose') !== 'None'){
+    prompt += `Pose: ${val('pose')} ${greekPoseEnhancer(val('pose'), mOrg, fOrg)}. `;
+  }
+
+  if(val('camera') !== 'None') prompt += `Camera angle: ${val('camera')}. `;
+  if(val('light') !== 'None') prompt += `Lighting: ${val('light')}. `;
+
+  if(val('style') !== 'None') prompt += `Render in ${val('style')}, ${blendText(val('styleBlend'))}. `;
+
+  prompt += `${dramaText(val('drama'))}, ${glowText(val('glow'))}. `;
+
+  if(val('theme') !== 'None') prompt += `Theme: ${val('theme')}. `;
+
+  prompt += 'Preserve premium editorial energy, authentic Greek identity, elevated fashion styling, sharp composition, and a polished ceremonial-meets-modern luxury aesthetic.';
+
+  document.getElementById('portraitOut').value = prompt;
+}
+function greekSignature(org){
+  const sig = {
+    'Alpha Kappa Alpha':'elegant ivy-inspired motifs and refined feminine symmetry',
+    'Alpha Phi Alpha':'bold academic heritage structure with strong geometric balance',
+    'Delta Sigma Theta':'power-driven triangular composition and dynamic movement',
+    'Iota Phi Theta':'resilient grounded forms with industrial strength styling',
+    'Kappa Alpha Psi':'clean distinguished lines with luxury gentleman energy',
+    'Omega Psi Phi':'fluid wave-like motion with royal dominant presence',
+    'Phi Beta Sigma':'structured intellectual symmetry with modern polish',
+    'Sigma Gamma Rho':'radiant forward motion with energetic curves',
+    'Zeta Phi Beta':'clean unity-focused composition with soft precision'
+  };
+  return sig[org] || '';
+}
+
+function generateTeePrompt(){
+  let prompt = 'Create a high-quality standalone T-shirt design image only. Do not generate a shirt, person, mockup, hanger, or garment scene. Create artwork only on a clean isolated background. ';
+
+  const org = val('tee_org');
+  const desc = joinClean([org, val('tee_focus'), val('tee_style'), val('tee_elements')]);
+
+  if(desc) prompt += `Design direction: ${desc}. `;
+
+  if(org !== 'None'){
+    prompt += `Use a visual structure inspired by ${greekSignature(org)}. `;
+    prompt += `Color palette should reflect ${orgColors(org)}. `;
+  }
+
+  if(val('style') !== 'None'){
+    prompt += `Render the artwork in ${val('style')}, ${blendText(val('styleBlend'))}. `;
+  }
+
+  prompt += `${dramaText(val('drama'))}, ${glowText(val('glow'))}. `;
+
+  prompt += 'Design must feel like a premium Greek-letter apparel graphic, with clean vector-ready edges, strong central composition, balanced spacing, and high resale appeal. Avoid copyrighted logos—use inspired symbolic design language only. No shirt or product mockup visible.';
+
+  document.getElementById('teeOut').value = prompt;
+}
+
+function generateAutoCombo(){
+  generatePrompt();
+  generateTeePrompt();
+
+  const portrait = document.getElementById('portraitOut').value;
+  const tee = document.getElementById('teeOut').value;
+  const divider = '--- MATCHING T-SHIRT DESIGN ---';
+  const combo = portrait.concat('\n\n', divider, '\n\n', tee);
+
+  document.getElementById('portraitOut').value = combo;
+}
+
+function randomizeAll(){
+  document.querySelectorAll('select').forEach(s=>{ s.selectedIndex = Math.floor(Math.random() * s.options.length); });
+  ['styleBlend','drama','glow'].forEach(id=>{ document.getElementById(id).value = Math.floor(Math.random() * 101); });
+  updateSliderLabels();
+  toggleMode();
+  generatePrompt();
+  generateTeePrompt();
+}
+function clearAll(){
+  document.querySelectorAll('select').forEach(s=>{ s.selectedIndex = 0; });
+  document.getElementById('styleBlend').value = 50;
+  document.getElementById('drama').value = 55;
+  document.getElementById('glow').value = 60;
+  updateSliderLabels();
+  toggleMode();
+  document.getElementById('portraitOut').value = '';
+  document.getElementById('teeOut').value = '';
+}
+async function copyText(id){
+  const el = document.getElementById(id);
+  if(!el.value) return;
+  try{ await navigator.clipboard.writeText(el.value); alert('Copied!'); }
+  catch(e){ el.select(); document.execCommand('copy'); alert('Copied!'); }
+}
+updateSliderLabels();
+toggleMode();
+</script>
+
+
+</body></html>
